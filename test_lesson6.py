@@ -9,4 +9,4 @@ def test_user_name(user_response):
 
 def  test_user_email(user_response):
     email=user_response.json()
-    assert email["email"] == ""
+    assert email["email"] != ""
