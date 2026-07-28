@@ -1,0 +1,42 @@
+name: QA Tests # назва яку побачиш в GitHub
+
+# Коли запускати:
+on:
+  push: # при кожному пуші
+    branches: [main] # тільки в гілку main
+  pull_request: # при кожному Pull Request
+    branches: [main]
+
+jobs:
+  test: # назва джобу
+    runs-on: ubuntu-latest # запускати на Ubuntu сервері
+
+    steps:
+      # Крок 1 — завантажити код з репозиторію
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      # Крок 2 — встановити Python
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      # Крок 3 — встановити залежності
+      - name: Install dependencies
+        run: |
+          pip install -r requirements.txt
+
+      # Крок 4 — встановити браузери для Playwright
+      - name: Install Playwright browsers
+        run: playwright install --with-deps chromium
+
+      # Крок 5 — запустити API тести
+      - name: Run API tests
+        run: |
+          pytest test_lesson5.py test_lesson6.py test_lesson7.py test_lesson8.py -v
+
+      # Крок 6 — запустити UI тести
+      - name: Run UI tests
+        run: |
+          pytest test_lesson9.py test_lesson10.py -v
