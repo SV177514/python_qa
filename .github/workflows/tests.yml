@@ -3,9 +3,9 @@ name: QA Tests # назва яку побачиш в GitHub
 # Коли запускати:
 on:
   push: # при кожному пуші
-    branches: [master] # тільки в гілку main
+    branches: [main] # тільки в гілку main
   pull_request: # при кожному Pull Request
-    branches: [master]
+    branches: [main]
 
 jobs:
   test: # назва джобу
