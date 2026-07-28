@@ -32,11 +32,21 @@ jobs:
         run: playwright install --with-deps chromium
 
       # Крок 5 — запустити API тести
+      # Запуск тестів зі звітом:
       - name: Run API tests
         run: |
-          pytest test_lesson5.py test_lesson6.py test_lesson7.py test_lesson8.py -v
+          pytest test_lesson5.py test_lesson6.py test_lesson7.py test_lesson8.py -v --html=report_api.html
 
-      # Крок 6 — запустити UI тести
       - name: Run UI tests
         run: |
-          pytest test_lesson9.py test_lesson10.py -v
+          pytest test_lesson9.py test_lesson10.py -v --html=report_ui.html
+
+      # Зберігаємо звіт щоб можна було завантажити:
+      - name: Upload test reports
+        uses: actions/upload-artifact@v4
+        if: always() # зберігати навіть якщо тести впали!
+        with:
+          name: test-reports
+          path: |
+            report_api.html
+            report_ui.html
