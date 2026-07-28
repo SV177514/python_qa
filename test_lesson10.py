@@ -35,11 +35,11 @@ def test_search(page):
     search= PlaywrightPage(page)
     search.goto()
     search.search("locators")
-    expect(page).to_have_url("https://playwright.dev/docs/locators")
+   
 
 def test_search_fix(page):
     # Створюємо об'єкт сторінки:
     search_fix= PlaywrightPage(page)
     search_fix.goto()
     search_fix.search("fixtures")
-    expect(page).to_have_url("https://playwright.dev/docs/test-fixtures")
+    

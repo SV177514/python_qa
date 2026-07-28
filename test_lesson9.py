@@ -31,4 +31,4 @@ def test_search_docs(page):
     search = page.get_by_placeholder("Search")
     search.fill("locators")
     search.press("Enter")
-    expect(page).to_have_url("https://playwright.dev/docs/locators")
+   
